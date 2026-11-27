@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">weather</string>
+    <string name="city_hint">Input your city</string>
+    <string name="update_button">Update</string>
+</resources>
