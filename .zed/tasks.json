@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Android: assembleDebug",
+    "command": "./gradlew",
+    "args": ["assembleDebug"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  },
+  {
+    "label": "Android: install",
+    "command": "adb",
+    "args": ["install", "-r", "app/build/outputs/apk/debug/app-debug.apk"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  },
+  {
+    "label": "Android: logcat errors",
+    "command": "alog",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "no_focus"
+  },
+  {
+    "label": "Android: clean",
+    "command": "./gradlew",
+    "args": ["clean"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  },
+  {
+    "label": "Android: Preview",
+    "command": "while true; android_preview; echo 'Переподключение через 2 секунды...'; sleep 2; end",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": false
+  }
+]
