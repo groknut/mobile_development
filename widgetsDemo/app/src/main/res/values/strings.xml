@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">widgetsDemo</string>
+    <string-array name="cities_array">
+        <item>Moscow</item>
+        <item>London</item>
+        <item>New York</item>
+        <item>Tokyo</item>
+    </string-array>
 </resources>

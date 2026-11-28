@@ -1,0 +1,22 @@
+[
+  {
+    "city": "Moscow",
+    "tempC": -5,
+    "windDirection": "NW"
+  },
+  {
+    "city": "London",
+    "tempC": 8,
+    "windDirection": "SW"
+  },
+  {
+    "city": "New York",
+    "tempC": 12,
+    "windDirection": "W"
+  },
+  {
+    "city": "Tokyo",
+    "tempC": 15,
+    "windDirection": "E"
+  }
+]
