@@ -31,6 +31,9 @@ class MainActivity : AppCompatActivity() {
     )
 
     private val backImage = R.drawable.opencat
+    private var firstCard: View? = null
+    private var openCardsCount = 0
+    private var isProcessing = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,6 +73,7 @@ class MainActivity : AppCompatActivity() {
         val rows = Array(4) {
             LinearLayout(applicationContext).apply {
                 orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     0,
@@ -99,9 +103,54 @@ class MainActivity : AppCompatActivity() {
         imageView.setImageResource(backImage)
     }
 
-    private val cardClickListener = View.OnClickListener { view ->
-        lifecycleScope.launch {
-            flipCard(view)
+    private val cardClickListener = View.OnClickListener { clickedCard ->
+        if (isProcessing) return@OnClickListener
+
+        val imageView = clickedCard as ImageView
+
+        when (openCardsCount) {
+            0 -> {
+                firstCard = clickedCard
+                openCardsCount++
+                clickedCard.isClickable = false
+                showCardFace(imageView)
+            }
+            1 -> {
+                isProcessing = true
+                clickedCard.isClickable = false
+                showCardFace(imageView)
+
+                lifecycleScope.launch {
+                    delay(1000)
+
+                    if (clickedCard.tag == firstCard?.tag) {
+                        imageView.visibility = View.INVISIBLE
+                        firstCard?.visibility = View.INVISIBLE
+                        imageView.isClickable = false
+                        firstCard?.isClickable = false
+                    } else {
+                        hideCardFace(imageView)
+                        hideCardFace(firstCard as ImageView)
+                        imageView.isClickable = true
+                        firstCard?.isClickable = true
+                    }
+
+                    openCardsCount = 0
+                    firstCard = null
+                    isProcessing = false
+                }
+            }
         }
     }
+
+    private fun showCardFace(imageView: ImageView) {
+        val faceRes = imageView.tag as Int
+        imageView.setImageResource(faceRes)
+    }
+
+    private fun hideCardFace(imageView: ImageView) {
+        imageView.setImageResource(backImage)
+    }
+
+
 }
