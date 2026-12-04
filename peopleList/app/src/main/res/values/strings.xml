@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">ArrayAdapter</string>
+    <string name="add_person">Добавить человека</string>
+
+    <string-array name="names">
+        <item>Иван</item>
+        <item>Петр</item>
+        <item>Сидор</item>
+        <item>Анна</item>
+        <item>Мария</item>
+        <item>Елена</item>
+        <item>Алексей</item>
+        <item>Дмитрий</item>
+        <item>Ольга</item>
+        <item>Наталья</item>
+    </string-array>
+
+    <string-array name="surnames">
+        <item>Иванов</item>
+        <item>Петров</item>
+        <item>Сидоров</item>
+        <item>Смирнов</item>
+        <item>Кузнецов</item>
+        <item>Попов</item>
+        <item>Васильев</item>
+        <item>Соколов</item>
+        <item>Михайлов</item>
+        <item>Новиков</item>
+    </string-array>
+</resources>
