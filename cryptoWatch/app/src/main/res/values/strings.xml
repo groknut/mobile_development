@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">cryptowatch</string>
+    <string name="price_placeholder">Цена: —</string>
+    <string name="price_value">%1$s = %2$s %3$s</string>
+    <string name="refresh">Обновить</string>
+    <string name="clear">Очистить</string>
+    <string name="interval_hint">Интервал, сек</string>
+    <string name="interval_invalid">Укажите интервал больше 0 секунд</string>
+    <string name="auto_refresh">Автообновление</string>
+    <string name="error_loading">Ошибка загрузки: %1$s</string>
+</resources>
