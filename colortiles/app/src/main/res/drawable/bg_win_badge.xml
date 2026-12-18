@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Тень -->
+    <item android:top="6dp" android:left="6dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#40000000" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <!-- Основной фон (теплый акцентный цвет) -->
+    <item android:bottom="6dp" android:right="6dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFD54F" /> <!-- Теплый желтый/золотой -->
+            <stroke
+                android:width="3dp"
+                android:color="#FFFFFF"
+                android:dashWidth="10dp"
+                android:dashGap="6dp"/> <!-- Пунктирная обводка для эффекта "от руки" -->
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+</layer-list>
