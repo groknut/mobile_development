@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Цветные кружки</string>
+    <string name="remaining_circles">Осталось кружков: %1$d</string>
+    <string name="pocket_label">Луза</string>
+    <string name="game_over_message">Игра закончена!</string>
+    <string name="tap_to_restart">Нажмите на экран, чтобы сыграть снова</string>
+</resources>
